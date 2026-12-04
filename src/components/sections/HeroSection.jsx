@@ -95,7 +95,10 @@ export default function HeroSection({ profile, stats, flowMap }) {
         style={step(4)}
       >
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col">
+          <div
+            key={stat.label}
+            className="flex flex-col items-center text-center min-[620px]:items-start min-[620px]:text-left"
+          >
             <dt className="order-2 mt-3 max-w-[24ch] text-[13px] leading-[1.5] text-muted">
               {stat.label}
             </dt>
