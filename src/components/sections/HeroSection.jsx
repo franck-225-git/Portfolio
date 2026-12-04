@@ -65,7 +65,7 @@ export default function HeroSection({ profile, stats, flowMap }) {
                   decoding="async"
                   fetchPriority="high"
                   onError={() => setImageBroken(true)}
-                  className="block h-[360px] w-full object-cover object-top grayscale brightness-[0.82] contrast-[1.04] transition-[filter] duration-300 ease-smooth hover:grayscale-0 hover:brightness-100"
+                  className="block h-[360px] w-full object-cover object-center grayscale brightness-[0.82] contrast-[1.04] transition-[filter] duration-300 ease-smooth hover:grayscale-0 hover:brightness-100"
                 />
                 {/* Fond studio très clair : on le fond dans la page pour que
                     le titre reste l'élément dominant. */}
@@ -95,15 +95,12 @@ export default function HeroSection({ profile, stats, flowMap }) {
         style={step(4)}
       >
         {stats.map((stat) => (
-          <div key={stat.label}>
-            <dt className="sr-only">{stat.label}</dt>
-            <dd className="m-0">
-              <strong className="block font-display text-[40px] font-semibold leading-none tabular-nums text-ink">
-                {stat.value}
-              </strong>
-              <span className="mt-3 block max-w-[24ch] text-[13px] leading-[1.5] text-muted">
-                {stat.label}
-              </span>
+          <div key={stat.label} className="flex flex-col">
+            <dt className="order-2 mt-3 max-w-[24ch] text-[13px] leading-[1.5] text-muted">
+              {stat.label}
+            </dt>
+            <dd className="order-1 m-0 font-display text-[40px] font-semibold leading-none tabular-nums text-ink">
+              {stat.value}
             </dd>
           </div>
         ))}

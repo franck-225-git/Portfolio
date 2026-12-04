@@ -17,7 +17,8 @@ export default function Footer({ year, brandName, socialLinks }) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {socialLinks.map((link) => {
+          {/* Un lien sans URL réelle ("#") n'est pas affiché. */}
+          {socialLinks.filter((link) => link.href !== "#").map((link) => {
             const external = link.href.startsWith("http");
             return (
               <a

@@ -37,6 +37,24 @@ export default function Header({ navLinks, brandName, initial }) {
     return () => observer.disconnect();
   }, []);
 
+  // Menu mobile : se ferme avec Échap, au défilement et au clic hors du header.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const startY = window.scrollY;
+    const close = () => setMenuOpen(false);
+    const onKey = (event) => event.key === "Escape" && close();
+    const onScroll = () => Math.abs(window.scrollY - startY) > 40 && close();
+    const onPointer = (event) => !event.target.closest("header") && close();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
+
   // Rangées de navigation : 32 de haut, 4 d'écart, une seule ligne.
   const linkClass = (href) =>
     `inline-flex h-8 items-center rounded-control px-3 font-mono text-xs transition-colors ${
