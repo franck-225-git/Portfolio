@@ -13,7 +13,7 @@ export default function HeroSection({ profile, stats, flowMap }) {
         {profile.location}
       </p>
 
-      <div className="grid grid-cols-1 items-center gap-12 min-[940px]:grid-cols-[1.4fr_0.8fr]">
+      <div className="grid grid-cols-1 items-center gap-12 min-[940px]:grid-cols-[0.8fr_1.4fr]">
         <div>
           <h1
             className="enter font-display text-[clamp(36px,4.8vw,56px)] font-medium leading-[1.06] tracking-[-0.02em] text-ink"
@@ -47,7 +47,7 @@ export default function HeroSection({ profile, stats, flowMap }) {
           </div>
         </div>
 
-        <div className="enter order-first flex flex-col gap-4 min-[940px]:order-none" style={step(2)}>
+        <div className="enter order-first flex flex-col gap-4" style={step(2)}>
           <div className="relative overflow-hidden rounded-card border border-hairline bg-[#10151e]">
             {imageBroken ? (
               <div className="flex h-[360px] items-center justify-center">
