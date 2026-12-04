@@ -3,6 +3,7 @@ import { useState } from "react";
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 const labelClass = "text-[13px] text-muted";
+const errorClass = "text-[13px] text-danger";
 
 export default function ContactSection({ email }) {
   const [sent, setSent] = useState(false);
@@ -11,10 +12,10 @@ export default function ContactSection({ email }) {
 
   function validate() {
     const e = {};
-    if (!form.name.trim()) e.name = "Indiquez votre nom.";
+    if (!form.name.trim()) e.name = "Indiquez votre nom";
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = "Vérifiez l'adresse, il manque le @ ou le domaine.";
-    if (!form.message.trim()) e.message = "Décrivez votre besoin en quelques lignes.";
+      e.email = "Vérifiez l'adresse, il manque le @ ou le domaine";
+    if (!form.message.trim()) e.message = "Décrivez votre besoin en quelques lignes";
     return e;
   }
 
@@ -42,25 +43,25 @@ export default function ContactSection({ email }) {
   }
 
   const fieldClass = (field) =>
-    `w-full rounded-lg border bg-white/[0.03] px-[14px] py-[12px] text-[15px] text-ink outline-none transition placeholder:text-muted focus:border-bright focus:bg-white/[0.06] ${
-      errors[field] ? "border-[#ff9a9a]" : "border-white/[0.14]"
+    `w-full rounded-control border bg-white/[0.03] px-3.5 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-bright focus:bg-white/[0.06] ${
+      errors[field] ? "border-danger" : "border-control"
     }`;
 
   return (
-    <section id="contact" className="scroll-mt-20 py-[88px]">
-      <div className="grid gap-x-16 gap-y-10 border-t border-white/[0.14] pt-10 min-[860px]:grid-cols-[0.85fr_1.15fr]">
+    <section id="contact" className="scroll-mt-20 py-14">
+      <div className="grid gap-x-16 gap-y-10 border-t border-hairline pt-12 min-[860px]:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <h2 className="max-w-[16ch] font-display text-[clamp(30px,4.4vw,46px)] font-semibold leading-[1.05] tracking-[-0.02em]">
+          <h2 className="max-w-[16ch] font-display text-[clamp(28px,3.6vw,40px)] font-medium leading-[1.1] tracking-[-0.02em]">
             Discutons de votre besoin
           </h2>
-          <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.65] text-body">
+          <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.65] text-body">
             Intégration d'API, Sage X3, Power Platform ou support applicatif.
             Décrivez votre projet en quelques lignes, je vous réponds
             rapidement.
           </p>
           <a
             href={`mailto:${email}`}
-            className="mt-6 inline-block font-mono text-[13.5px] text-body underline decoration-white/25 underline-offset-4 transition hover:text-bright hover:decoration-signal"
+            className="mt-6 inline-block font-mono text-[13px] text-body underline decoration-white/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
           >
             {email}
           </a>
@@ -68,7 +69,7 @@ export default function ContactSection({ email }) {
 
         {sent ? (
           <div className="flex flex-col items-start gap-3 self-start border-l-2 border-signal pl-5">
-            <p className="font-display text-[20px] font-semibold text-ink">
+            <p className="font-display text-[19px] font-medium text-ink">
               Votre client mail est ouvert
             </p>
             <p className="max-w-[46ch] text-[15px] leading-[1.6] text-body">
@@ -82,7 +83,7 @@ export default function ContactSection({ email }) {
                 setForm(EMPTY_FORM);
                 setErrors({});
               }}
-              className="mt-1 text-[14px] text-bright underline underline-offset-4 transition hover:decoration-signal"
+              className="mt-1 text-[15px] text-ink underline underline-offset-4 transition-colors hover:decoration-signal"
             >
               Écrire un autre message
             </button>
@@ -105,11 +106,7 @@ export default function ContactSection({ email }) {
                 aria-invalid={errors.name ? "true" : undefined}
                 className={fieldClass("name")}
               />
-              {errors.name && (
-                <span className="text-[13px] text-[#ff9a9a]">
-                  {errors.name}
-                </span>
-              )}
+              {errors.name && <span className={errorClass}>{errors.name}</span>}
             </div>
 
             <div className="flex flex-col gap-2">
@@ -126,9 +123,7 @@ export default function ContactSection({ email }) {
                 className={fieldClass("email")}
               />
               {errors.email && (
-                <span className="text-[13px] text-[#ff9a9a]">
-                  {errors.email}
-                </span>
+                <span className={errorClass}>{errors.email}</span>
               )}
             </div>
 
@@ -160,16 +155,14 @@ export default function ContactSection({ email }) {
                 className={`${fieldClass("message")} resize-none`}
               />
               {errors.message && (
-                <span className="text-[13px] text-[#ff9a9a]">
-                  {errors.message}
-                </span>
+                <span className={errorClass}>{errors.message}</span>
               )}
             </div>
 
             <div className="min-[620px]:col-span-2">
               <button
                 type="submit"
-                className="inline-flex items-center rounded-lg bg-bright px-6 py-3.5 font-display text-[15px] font-semibold text-night transition hover:bg-white"
+                className="inline-flex h-11 items-center rounded-control bg-bright px-5 font-display text-[15px] font-medium text-night transition-colors hover:bg-white"
               >
                 Ouvrir mon client mail
               </button>

@@ -19,8 +19,25 @@ export default {
         muted: "#8b95a7",
         // Accent unique, réservé au sens : sens d'un flux, service en production.
         signal: "#d9a441",
+        // Sémantique : uniquement pour une erreur, calée sur la rampe.
+        danger: "#e5484d",
       },
-
+      borderColor: {
+        // Un seul filet pour toute la page, et une variante pour les contrôles.
+        hairline: "rgba(233, 237, 244, 0.08)",
+        control: "rgba(233, 237, 244, 0.12)",
+      },
+      borderRadius: {
+        // Échelle unique : étiquette, contrôle, carte, panneau.
+        tag: "6px",
+        control: "10px",
+        card: "14px",
+        panel: "18px",
+      },
+      transitionTimingFunction: {
+        // Une seule courbe pour toute la page.
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
     },
   },
   plugins: [],

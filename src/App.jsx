@@ -10,6 +10,7 @@ import ServicesSection from "./components/sections/ServicesSection";
 import SkillsSection from "./components/sections/SkillsSection";
 import {
   applications,
+  flowMap,
   integrations,
   navLinks,
   profile,
@@ -25,6 +26,10 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-night">
+      <a className="skip-link" href="#top">
+        Aller au contenu
+      </a>
+
       <BackgroundDecor />
 
       <Header
@@ -34,7 +39,7 @@ export default function App() {
       />
 
       <main id="top" className="relative z-10 mx-auto w-[min(1180px,92vw)]">
-        <HeroSection profile={profile} stats={stats} />
+        <HeroSection profile={profile} stats={stats} flowMap={flowMap} />
         <ProjectsSection
           integrations={integrations}
           applications={applications}

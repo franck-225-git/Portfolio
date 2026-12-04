@@ -1,14 +1,14 @@
 export const profile = {
-  name: "KONE SIE MINANYAHA SEKOU",
-  brandName: "KONE SIE MINANYAHA SEKOU",
+  name: "Koné Sié Minanyaha Sékou",
+  brandName: "Koné Sié Minanyaha Sékou",
   initial: "K",
   role: "Développeur et intégrateur d'applications",
   location: "Abidjan, Côte d'Ivoire",
-  availability: "Ouvert aux missions & opportunités",
-  heroTitleLines: ["Vos systèmes connectés.", "Vos données fiabilisées."],
+  availability: "Ouvert aux missions et aux opportunités",
+  heroTitleLines: ["Vos systèmes connectés", "Vos données fiabilisées"],
   heroDescription:
     "Je conçois et j'exploite les flux qui relient les systèmes d'information : API REST et web services SOAP sécurisés, services d'échange automatisés, intégrations Sage X3. De l'analyse au déploiement, puis en maintien en condition opérationnelle, sur des flux critiques multi-entités.",
-  aboutTitle: "Un développeur qui parle métier autant que code.",
+  aboutTitle: "Un développeur qui parle métier autant que code",
   aboutDescription:
     "D'ORION, qui relie Sage 100 et Sage X3 pour 21 filiales africaines de NSIA Assurances, au support applicatif N1/N2 sous ServiceNow, j'interviens sur toute la chaîne : analyse du besoin, développement, déploiement, puis maintien en condition opérationnelle. Je traite les incidents de la qualification à la clôture dans le respect des SLA, et je remonte les causes racines pour fiabiliser durablement le SI.",
   contactEmail: "konesekou15137@gmail.com",
@@ -24,9 +24,9 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: "2+", label: "ans d'expérience en développement et support" },
-  { value: "10+", label: "projets livrés en production" },
-  { value: "21", label: "filiales africaines connectées par ORION" },
+  { value: "2+", label: "Ans d'expérience en développement et support" },
+  { value: "10+", label: "Projets livrés en production" },
+  { value: "21", label: "Filiales africaines connectées par ORION" },
 ];
 
 // Intégrations : chaque entrée relie un système source à un système cible.
@@ -86,6 +86,17 @@ export const integrations = [
     stack: ["Node.js", "C#", "Macro", "SuiteCRM"],
   },
 ];
+
+// Carte des flux du hero : systèmes source et cible dérivés des intégrations
+// ci-dessus, pour qu'aucun nom de système ne soit saisi à deux endroits.
+export const flowMap = {
+  sources: [...new Set(integrations.map((item) => item.from))],
+  targets: [...new Set(integrations.map((item) => item.to))],
+  layer: {
+    title: "Ma couche d'échange",
+    items: ["API REST · SOAP", "JWT · accès par rôles", "Services Windows"],
+  },
+};
 
 // Applications métier : des outils utilisés au quotidien, pas des flux.
 export const applications = [
@@ -211,8 +222,9 @@ export const values = [
   "Collaboration avec les équipes métier et techniques",
 ];
 
+// TODO : remplacer "#" par l'URL réelle du profil LinkedIn.
+// Behance a été retiré : réseau de portfolios graphiques, hors sujet ici.
 export const socialLinks = [
   { href: "#", label: "LinkedIn" },
   { href: "https://github.com/franck-225-git", label: "GitHub" },
-  { href: "#", label: "Behance" },
 ];

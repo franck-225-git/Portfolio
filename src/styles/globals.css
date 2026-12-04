@@ -6,18 +6,23 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   background: #0a0d13;
   color: #e9edf4;
   font-family: "IBM Plex Sans", sans-serif;
-  text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.18);
-  color: #eafff9;
+  background: rgba(233, 237, 244, 0.18);
+  color: #e9edf4;
 }
 
 /* Focus clavier visible sur toute la page. */
@@ -32,7 +37,7 @@ body {
 @keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -41,13 +46,32 @@ body {
 }
 
 .enter {
-  animation: riseIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .enter {
     animation: none;
   }
+}
+
+/* Lien d'évitement : premier élément focusable, visible au clavier seulement. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus-visible {
+  left: 16px;
+  top: 16px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #e8ebf1;
+  color: #0a0d13;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .no-scrollbar::-webkit-scrollbar {
